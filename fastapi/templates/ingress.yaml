@@ -1,4 +1,5 @@
 {{- if .Values.ingress.enabled -}}
+<<<<<<< HEAD
 {{- $fullName := include "fastapi.fullname" . -}}
 {{- $svcPort := .Values.service.port -}}
 {{- if and .Values.ingress.className (not (semverCompare ">=1.18-0" .Capabilities.KubeVersion.GitVersion)) }}
@@ -16,6 +17,12 @@ apiVersion: extensions/v1beta1
 kind: Ingress
 metadata:
   name: {{ $fullName }}
+=======
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: {{ include "fastapi.fullname" . }}
+>>>>>>> c26cd24e2ce94b47e6b8395fdcbbbbff2fc22998
   labels:
     {{- include "fastapi.labels" . | nindent 4 }}
   {{- with .Values.ingress.annotations }}
@@ -23,8 +30,13 @@ metadata:
     {{- toYaml . | nindent 4 }}
   {{- end }}
 spec:
+<<<<<<< HEAD
   {{- if and .Values.ingress.className (semverCompare ">=1.18-0" .Capabilities.KubeVersion.GitVersion) }}
   ingressClassName: {{ .Values.ingress.className }}
+=======
+  {{- with .Values.ingress.className }}
+  ingressClassName: {{ . }}
+>>>>>>> c26cd24e2ce94b47e6b8395fdcbbbbff2fc22998
   {{- end }}
   {{- if .Values.ingress.tls }}
   tls:
@@ -43,6 +55,7 @@ spec:
         paths:
           {{- range .paths }}
           - path: {{ .path }}
+<<<<<<< HEAD
             {{- if and .pathType (semverCompare ">=1.18-0" $.Capabilities.KubeVersion.GitVersion) }}
             pathType: {{ .pathType }}
             {{- end }}
@@ -56,6 +69,16 @@ spec:
               serviceName: {{ $fullName }}
               servicePort: {{ $svcPort }}
               {{- end }}
+=======
+            {{- with .pathType }}
+            pathType: {{ . }}
+            {{- end }}
+            backend:
+              service:
+                name: {{ include "fastapi.fullname" $ }}
+                port:
+                  number: {{ $.Values.service.port }}
+>>>>>>> c26cd24e2ce94b47e6b8395fdcbbbbff2fc22998
           {{- end }}
     {{- end }}
 {{- end }}
