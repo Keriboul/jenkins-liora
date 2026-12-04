@@ -1,16 +1,12 @@
 pipeline {
 environment { // Declaration of environment variables
 DOCKER_ID = "keriboul" // replace this with your docker-id
-<<<<<<< HEAD
 DOCKER_IMAGE = "datascientestapi"
-=======
 DOCKER_IMAGE = "lioraapi"
->>>>>>> c26cd24e2ce94b47e6b8395fdcbbbbff2fc22998
 DOCKER_TAG = "v.${BUILD_ID}.0" // we will tag our images with the current build in order to increment the value by 1 with each new build
 }
 agent any // Jenkins will be able to select all available agents
 stages {
-<<<<<<< HEAD
         stage(' Docker Build'){ // docker build image stage
             steps {
                 script {
